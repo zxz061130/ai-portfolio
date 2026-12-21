@@ -1,0 +1,5 @@
+# W12 口语教练复用 W6 双引擎，不新增第三方依赖。
+# 根目录 requirements.txt 已包含以下三项；单独安装本周也可用：
+openai>=1.0
+requests
+python-dotenv

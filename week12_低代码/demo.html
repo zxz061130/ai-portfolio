@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>华文小助手 · W12 口语教练演示</title>
+<style>
+  :root {
+    --ink: #172235;
+    --muted: #738095;
+    --paper: #f3efe8;
+    --line: #e2dacb;
+    --navy: #202b4d;
+    --navy2: #2e3b69;
+    --panel: #1c2743;
+    --accent: #2F855A;
+    --bubble: #EAF8EF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 9% 11%, #dbe4f0 0, transparent 27%),
+      radial-gradient(circle at 92% 9%, #f3d9cd 0, transparent 26%),
+      var(--paper);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+  .shell { max-width: 1320px; margin: 0 auto; padding: 28px 34px 30px; }
+  header.hero {
+    background: linear-gradient(132deg, #17203d 0%, #2a365f 62%, #354471 100%);
+    color: #fff9ef;
+    border-radius: 28px;
+    padding: 29px 34px 25px;
+    box-shadow: 0 18px 36px rgba(29, 39, 75, .22);
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content:"";
+    position:absolute;
+    right:-85px; top:-95px;
+    width:300px; height:300px;
+    border:38px solid rgba(255,255,255,.07);
+    border-radius:50%;
+  }
+  .brandline { display:flex; align-items:center; gap:12px; font-size:14px; opacity:.92; letter-spacing:.08em; }
+  .mic { width:42px; height:42px; border-radius:14px; display:grid; place-items:center;
+          background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); font-size:21px; }
+  .hero h1 { margin:15px 0 6px; font-size:39px; line-height:1.18; letter-spacing:.02em; }
+  .hero h1 em { font-style:normal; color:#f5b59d; }
+  .hero p { margin:0; font-size:15px; line-height:1.75; color:#e9eefc; max-width:900px; }
+  .hero-badges { display:flex; flex-wrap:wrap; gap:9px; margin-top:17px; }
+  .hero-badges span { font-size:12px; padding:6px 11px; border:1px solid rgba(255,255,255,.27);
+                       border-radius:999px; background:rgba(255,255,255,.07); }
+  .hero-badges .warn { border-color:rgba(245,181,157,.55); color:#ffe6dc; background:rgba(231,111,81,.16); }
+  .tabs { display:flex; gap:10px; margin:24px 0 14px; }
+  .tab { border:1px solid var(--line); background:#fffaf2; color:var(--ink); border-radius:999px;
+          padding:8px 18px; font:inherit; font-size:14px; cursor:pointer; display:flex; align-items:center; gap:6px; }
+  .tab.is-active { background:var(--navy); color:#fff9ef; border-color:var(--navy); }
+  .case-card { display:none; background:rgba(255,253,249,.76); border:1px solid rgba(226,218,203,.95);
+                border-radius:28px; padding:25px 27px 19px; box-shadow:0 12px 32px rgba(56,50,38,.10); }
+  .case-card.is-active { display:block; }
+  .case-top { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; margin-bottom:16px; }
+  .eyebrow { font-size:12px; color:var(--muted); letter-spacing:.10em; margin-bottom:5px; }
+  .case-title { margin:0; font-size:28px; letter-spacing:.02em; }
+  .emotion-pill { display:flex; align-items:center; gap:10px; padding:9px 16px 9px 12px;
+                   background:var(--bubble); border:1px solid color-mix(in srgb, var(--accent) 28%, white);
+                   border-radius:999px; color:var(--accent); font-weight:700; font-size:16px; white-space:nowrap; }
+  .emotion-emoji { font-size:24px; }
+  .case-grid { display:grid; grid-template-columns:0.92fr 1.16fr; gap:24px; align-items:start; }
+  .transcript-panel { background:linear-gradient(155deg, #1b2744, #24345a); color:#f7f2e8;
+                       border-radius:20px; padding:17px 19px 14px; box-shadow:0 10px 24px rgba(26,35,64,.20); }
+  .rec-row { display:flex; align-items:center; gap:9px; font-size:12px; letter-spacing:.06em; }
+  .rec { color:#ffb7a4; font-weight:700; display:flex; align-items:center; gap:5px; }
+  .rec i { width:7px; height:7px; border-radius:50%; background:#f06e54; box-shadow:0 0 0 4px rgba(240,110,84,.15); }
+  .panel-label { color:#fff7e8; font-weight:700; font-size:13px; }
+  .soft-tag { margin-left:auto; font-size:10px; color:#9eabc8; background:rgba(255,255,255,.07);
+               padding:3px 8px; border-radius:999px; }
+  .wave { display:flex; align-items:center; gap:3px; height:48px; margin:9px 0 2px; opacity:.92; }
+  .wave i { display:block; width:3px; border-radius:3px; background:#f0b49f; }
+  .transcript-body { font-size:16px; line-height:1.9; padding:9px 1px 5px; color:#f7f2e8; }
+  .panel-foot { display:flex; justify-content:space-between; gap:10px; color:#9eabc8; font-size:10px;
+                 border-top:1px dashed rgba(255,255,255,.16); padding-top:10px; margin-top:2px; }
+  .feedback-panel { display:flex; gap:13px; align-items:flex-start; }
+  .avatar { flex:0 0 56px; width:56px; height:56px; border-radius:50%; display:grid; place-items:center;
+             background:#fffdf8; border:1px solid var(--line); font-size:31px; box-shadow:0 5px 14px rgba(38,43,65,.10); }
+  .bubble { position:relative; flex:1; background:var(--bubble); border:1px solid color-mix(in srgb, var(--accent) 22%, white);
+             border-radius:10px 22px 22px 22px; padding:16px 21px 13px; }
+  .bubble::before { content:""; position:absolute; left:-9px; top:15px; width:16px; height:16px;
+                     background:var(--bubble); border-left:1px solid color-mix(in srgb, var(--accent) 22%, white);
+                     border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, white); transform:rotate(45deg); }
+  .bubble-meta { display:flex; justify-content:space-between; gap:12px; align-items:center; color:#45566f;
+                  font-size:12px; letter-spacing:.03em; padding-bottom:10px; border-bottom:1px dashed rgba(60,75,98,.18); }
+  .status { color:var(--accent); background:rgba(255,255,255,.64); border-radius:999px; padding:3px 9px; }
+  .task-line { font-size:12px; color:#52627a; background:rgba(255,255,255,.55); border-left:3px solid var(--accent);
+                margin:9px 0 3px; padding:6px 10px; border-radius:4px; }
+  .feedback-body { font-size:15px; line-height:1.82; }
+  .feedback-body h2 { font-size:18px; margin:16px 0 5px; color:var(--accent); }
+  .feedback-body h2::before { content:"▸"; font-size:14px; margin-right:6px; }
+  .feedback-body ul { margin:0; padding-left:1.25em; }
+  .feedback-body li { margin:4px 0; }
+  .feedback-body p { margin:9px 0; }
+  .feedback-body code { background:rgba(255,255,255,.62); padding:1px 5px; border-radius:4px; font-size:.93em; }
+  .quote { background:#fff8e4; border-radius:4px; padding:1px 4px; }
+  .review { color:#9d2f20; background:#fdece8; border:1px solid #f4c9c0; padding:1px 5px;
+             border-radius:5px; font-weight:700; white-space:nowrap; }
+  .check-row { margin-top:13px; padding-top:10px; border-top:1px dashed rgba(60,75,98,.18);
+                font-size:11px; color:#54657d; }
+  .case-foot { color:#8b877d; font-size:11px; margin-top:14px; padding-top:11px; border-top:1px solid rgba(226,218,203,.8); }
+  footer.page-foot { color:#8e897e; font-size:12px; line-height:1.7; margin-top:17px; padding:0 6px; }
+  @media (max-width: 1050px) {
+    .case-grid { grid-template-columns:1fr; }
+    .hero h1 { font-size:31px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="brandline"><div class="mic">🎙️</div><span>华文小助手 · W12 阶段项目二</span></div>
+    <h1>HSK4 <em>口语教练</em> · 复述《愚公移山》</h1>
+    <p>听完故事，用自己的话说出来。本页展示“口语转写”的代码版真实运行结果：
+       先看内容与顺序，再看连接和句子，最后给可以马上说出口的改法。</p>
+    <div class="hero-badges">
+      <span>✓ 三段式反馈</span><span>✓ 每段课文例句</span><span>✓ 需教师复核</span>
+      <span>✓ 情绪标签</span><span class="warn">不评价发音 / 声调 · 需听录音</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="口语样本切换">
+    <button class="tab" data-index="0" type="button"><span>👏</span><b>鼓励</b></button><button class="tab" data-index="1" type="button"><span>💬</span><b>讲解</b></button><button class="tab" data-index="2" type="button"><span>✏️</span><b>纠错</b></button>
+  </nav>
+
+
+<article class="case-card" data-index="0"
+         style="--accent:#2F855A; --bubble:#EAF8EF;">
+  <div class="case-top">
+    <div>
+      <div class="eyebrow">口语样本 1 · HSK4</div>
+      <h1 class="case-title">复述《愚公移山》</h1>
+    </div>
+    <div class="emotion-pill">
+      <span class="emotion-emoji">👏</span>
+      <span>情绪：鼓励</span>
+    </div>
+  </div>
+  <div class="case-grid">
+    <section class="transcript-panel">
+      <div class="rec-row">
+        <span class="rec"><i></i> REC</span>
+        <span class="panel-label">口语转写</span>
+        <span class="soft-tag">自编 HSK4 · 无真实录音</span>
+      </div>
+      <div class="wave" aria-hidden="true"><i style="height:10px;animation-delay:-0.00s"></i><i style="height:18px;animation-delay:-0.13s"></i><i style="height:29px;animation-delay:-0.26s"></i><i style="height:16px;animation-delay:-0.39s"></i><i style="height:34px;animation-delay:-0.52s"></i><i style="height:23px;animation-delay:-0.65s"></i><i style="height:40px;animation-delay:-0.78s"></i><i style="height:26px;animation-delay:-0.00s"></i><i style="height:14px;animation-delay:-0.13s"></i><i style="height:31px;animation-delay:-0.26s"></i><i style="height:19px;animation-delay:-0.39s"></i><i style="height:37px;animation-delay:-0.52s"></i><i style="height:24px;animation-delay:-0.65s"></i><i style="height:44px;animation-delay:-0.78s"></i><i style="height:28px;animation-delay:-0.00s"></i><i style="height:17px;animation-delay:-0.13s"></i><i style="height:33px;animation-delay:-0.26s"></i><i style="height:21px;animation-delay:-0.39s"></i><i style="height:39px;animation-delay:-0.52s"></i><i style="height:25px;animation-delay:-0.65s"></i><i style="height:15px;animation-delay:-0.78s"></i><i style="height:30px;animation-delay:-0.00s"></i><i style="height:20px;animation-delay:-0.13s"></i><i style="height:36px;animation-delay:-0.26s"></i><i style="height:22px;animation-delay:-0.39s"></i><i style="height:42px;animation-delay:-0.52s"></i><i style="height:27px;animation-delay:-0.65s"></i><i style="height:13px;animation-delay:-0.78s"></i><i style="height:32px;animation-delay:-0.00s"></i><i style="height:18px;animation-delay:-0.13s"></i><i style="height:38px;animation-delay:-0.26s"></i><i style="height:24px;animation-delay:-0.39s"></i><i style="height:16px;animation-delay:-0.52s"></i><i style="height:28px;animation-delay:-0.65s"></i><i style="height:21px;animation-delay:-0.78s"></i><i style="height:35px;animation-delay:-0.00s"></i><i style="height:19px;animation-delay:-0.13s"></i><i style="height:26px;animation-delay:-0.26s"></i><i style="height:14px;animation-delay:-0.39s"></i><i style="height:30px;animation-delay:-0.52s"></i><i style="height:22px;animation-delay:-0.65s"></i><i style="height:34px;animation-delay:-0.78s"></i></div>
+      <div class="transcript-body">我想讲一讲愚公移山的故事。很久以前，有一个老人叫愚公。他家门前有两座大山，出门很不方便，于是他决定把山移走。他带领家人每天挖山，把土石运到很远的地方。河曲的智叟笑他，说他太不聪明了，可是愚公说，子子孙孙无穷无尽，山却不会变大，总有一天能把山移走。最后，天帝被他的诚心感动，命令两个神仙把两座山背走了。我觉得愚公很了不起，因为只要不放弃，困难就能解决。</div>
+      <div class="panel-foot">
+        <span>▶ 模拟 1 分钟练习</span>
+        <span>只评文字 · 不评发音</span>
+      </div>
+    </section>
+    <section class="feedback-panel">
+      <div class="avatar" aria-hidden="true">👏</div>
+      <div class="bubble">
+        <div class="bubble-meta">
+          <span>口语教练反馈</span>
+          <span class="status">自动检查通过</span>
+        </div>
+        <div class="task-line"><b>任务</b> 请用 1 分钟复述《愚公移山》，并说说你的看法。</div>
+        <div class="feedback-body"><h2>优点</h2>
+<ul>
+<li>故事内容说得很完整：开头交代了愚公和“两座大山”这个困难，中间讲了挖山、运土石、智叟质疑，最后讲了天帝感动、山被背走，还加上了自己的看法和理由，听的人能抓住“谁遇到什么问题、做了什么、结果怎样”。</li>
+<li>顺序清楚，连接词用得比较自然：用了“于是”“可是”“最后”“因为”，不是每句都用“然后”。比如“于是他决定把山移走”把困难和决定接起来了。</li>
+<li>观点有理由：“我觉得愚公很了不起，因为只要不放弃，困难就能解决。”这符合 HSK 4 复述“说说看法并给一个理由”的要求。</li>
+<li>课文例句：<span class="quote">「于是愚公带领子孙中能挑担的三个人，敲石头、挖土。」</span>（出处：《愚公移山》白话大意）——这句示范了用“于是”接动作，你的“于是他决定把山移走”也是同样的用法。</li>
+</ul>
+<h2>问题</h2>
+<ul>
+<li>有一处词语搭配可以更准确：“山却不会变大”。山一般不说“变大”，这里想说的是山不会“增高加大”。原句：“可是愚公说，子子孙孙无穷无尽，山却不会变大，总有一天能把山移走。”</li>
+<li>课文例句：<span class="quote">「子子孙孙无穷无尽，可是山却不会增高加大，还愁挖不平吗？」</span>（出处：《愚公移山》白话大意）——课文用的是“增高加大”，不是“变大”，这样和“子子孙孙无穷无尽”对比更清楚。</li>
+</ul>
+<h2>修改建议</h2>
+<ul>
+<li>把“山却不会变大”改成“山却不会增高加大”，整句可以直接说：“可是愚公说，子子孙孙无穷无尽，山却不会增高加大，总有一天能把山移走。”</li>
+<li>如果想更口语一点，也可以说“山又不会长高”，意思一样，听的人更容易懂。</li>
+<li>课文例句：<span class="quote">「子子孙孙无穷无尽，可是山却不会增高加大，还愁挖不平吗？」</span>（出处：《愚公移山》白话大意）——下次复述愚公说服智叟这一段时，可以照着这个对比来说。</li>
+</ul>
+<p>综合判断：这段复述内容完整、顺序清楚，下一次只需要把“山不会变大”这类词语搭配说得更准确，其他部分保持现在的说法就可以。<span class="review">【需教师复核】</span></p></div>
+        <div class="check-row">✓ 三段式 · ✓ 每段 1 条课文例句 · ✓ 引文可溯源 · ✓ 需教师复核 · ✓ 情绪标签</div>
+      </div>
+    </section>
+  </div>
+  <div class="case-foot">
+    表情映射：smile / applause　·
+    反馈侧重：自动判断　·
+    同一份 system_prompt.md 可迁移 Coze / Dify　·
+    自动检查：通过
+  </div>
+</article>
+<article class="case-card" data-index="1"
+         style="--accent:#2B6CB0; --bubble:#EAF2FB;">
+  <div class="case-top">
+    <div>
+      <div class="eyebrow">口语样本 2 · HSK4</div>
+      <h1 class="case-title">复述《愚公移山》</h1>
+    </div>
+    <div class="emotion-pill">
+      <span class="emotion-emoji">💬</span>
+      <span>情绪：讲解</span>
+    </div>
+  </div>
+  <div class="case-grid">
+    <section class="transcript-panel">
+      <div class="rec-row">
+        <span class="rec"><i></i> REC</span>
+        <span class="panel-label">口语转写</span>
+        <span class="soft-tag">自编 HSK4 · 无真实录音</span>
+      </div>
+      <div class="wave" aria-hidden="true"><i style="height:10px;animation-delay:-0.00s"></i><i style="height:18px;animation-delay:-0.13s"></i><i style="height:29px;animation-delay:-0.26s"></i><i style="height:16px;animation-delay:-0.39s"></i><i style="height:34px;animation-delay:-0.52s"></i><i style="height:23px;animation-delay:-0.65s"></i><i style="height:40px;animation-delay:-0.78s"></i><i style="height:26px;animation-delay:-0.00s"></i><i style="height:14px;animation-delay:-0.13s"></i><i style="height:31px;animation-delay:-0.26s"></i><i style="height:19px;animation-delay:-0.39s"></i><i style="height:37px;animation-delay:-0.52s"></i><i style="height:24px;animation-delay:-0.65s"></i><i style="height:44px;animation-delay:-0.78s"></i><i style="height:28px;animation-delay:-0.00s"></i><i style="height:17px;animation-delay:-0.13s"></i><i style="height:33px;animation-delay:-0.26s"></i><i style="height:21px;animation-delay:-0.39s"></i><i style="height:39px;animation-delay:-0.52s"></i><i style="height:25px;animation-delay:-0.65s"></i><i style="height:15px;animation-delay:-0.78s"></i><i style="height:30px;animation-delay:-0.00s"></i><i style="height:20px;animation-delay:-0.13s"></i><i style="height:36px;animation-delay:-0.26s"></i><i style="height:22px;animation-delay:-0.39s"></i><i style="height:42px;animation-delay:-0.52s"></i><i style="height:27px;animation-delay:-0.65s"></i><i style="height:13px;animation-delay:-0.78s"></i><i style="height:32px;animation-delay:-0.00s"></i><i style="height:18px;animation-delay:-0.13s"></i><i style="height:38px;animation-delay:-0.26s"></i><i style="height:24px;animation-delay:-0.39s"></i><i style="height:16px;animation-delay:-0.52s"></i><i style="height:28px;animation-delay:-0.65s"></i><i style="height:21px;animation-delay:-0.78s"></i><i style="height:35px;animation-delay:-0.00s"></i><i style="height:19px;animation-delay:-0.13s"></i><i style="height:26px;animation-delay:-0.26s"></i><i style="height:14px;animation-delay:-0.39s"></i><i style="height:30px;animation-delay:-0.52s"></i><i style="height:22px;animation-delay:-0.65s"></i><i style="height:34px;animation-delay:-0.78s"></i></div>
+      <div class="transcript-body">这个故事是愚公移山。愚公家前面有太行山和王屋山。因为山很大，所以他们出门不方便。愚公每天挖山，他的儿子也挖。有人对他说，你太老了，不能移山。愚公说，即使我死了，还有儿子，儿子又生孙子。山不会大，可以挖平。最后，天帝命令神仙把山背走。我觉得坚持很重要。可是我说的时候，嗯，常常忘记用“然后”和“所以”，我希望老师讲一讲怎么把故事说得更清楚。</div>
+      <div class="panel-foot">
+        <span>▶ 模拟 1 分钟练习</span>
+        <span>只评文字 · 不评发音</span>
+      </div>
+    </section>
+    <section class="feedback-panel">
+      <div class="avatar" aria-hidden="true">💬</div>
+      <div class="bubble">
+        <div class="bubble-meta">
+          <span>口语教练反馈</span>
+          <span class="status">自动检查通过</span>
+        </div>
+        <div class="task-line"><b>任务</b> 请用 1 分钟复述《愚公移山》，并说说你的看法。</div>
+        <div class="feedback-body"><h2>优点</h2>
+<ul>
+<li>故事内容说得很全：开头交代了愚公家前面有太行山和王屋山，接着讲山很大、出门不方便，然后讲愚公和家人挖山、有人质疑、愚公回答，最后讲天帝命令神仙把山背走，还说了自己的看法“坚持很重要”。起因、经过、结果、观点都有了。</li>
+<li>会用连接词和句式，比如“因为……所以……”“即使我死了，还有儿子”“最后”，说明你知道怎么把故事串起来。</li>
+<li>结尾还主动说出自己的困难：“常常忘记用‘然后’和‘所以’”，这是很好的学习习惯，知道自己要练什么。</li>
+<li>课文例句：<span class="quote">「于是愚公带领子孙中能挑担的三个人，敲石头、挖土。」</span>（出处：《愚公移山》白话大意）——这句示范了用“于是”接动作，你的“最后”也用得对，都是把经过连起来的词。</li>
+</ul>
+<h2>问题</h2>
+<ul>
+<li>有一处句子成分不完整：“山不会大，可以挖平。”这里“山不会大”少了“变”，说成“山不会变大”才完整；“可以挖平”也没说清是谁挖、挖什么，听的人要猜。可以改成“山不会变大，所以可以挖平”。</li>
+<li>有一处连接可以更清楚：“愚公每天挖山，他的儿子也挖。”两个动作之间没有连接词，听起来像两句断开的话。可以加“接着”或“而且”，说成“愚公每天挖山，他的儿子也跟着挖”。</li>
+<li>观点只有一句“我觉得坚持很重要”，没有说理由。按复述要求，观点最好带一个“因为……”，比如“因为愚公一代一代挖，最后山真的被背走了”。</li>
+<li>课文例句：<span class="quote">「子子孙孙无穷无尽，可是山却不会增高加大，还愁挖不平吗？」</span>（出处：《愚公移山》白话大意）——这句里“不会增高加大”就是“不会变大”的完整说法，可以对照着改你的句子。</li>
+</ul>
+<h2>修改建议</h2>
+<ul>
+<li>把“山不会大，可以挖平”直接说成：“山不会变大，所以可以挖平。”——只加“变”和“所以”，意思不变，句子就完整了。</li>
+<li>把“愚公每天挖山，他的儿子也挖”说成：“愚公每天挖山，接着他的儿子也跟着挖。”——用“接着”替换你容易忘的“然后”，更自然。</li>
+<li>观点补一句理由：“我觉得坚持很重要，因为愚公一代一代地挖，最后山真的被背走了。”——这样“我觉得……，因为……”就完整了。</li>
+<li>关于“然后”和“所以”：不用每句都用“然后”，可以用“接着”“于是”“最后”换着说；“所以”放在原因后面，比如“因为山很大，所以出门不方便”，你已经用对了一次，继续这样用就好。</li>
+<li>课文例句：<span class="quote">「他苦于大山堵塞了出入的道路，便召集家人商量。」</span>（出处：《愚公移山》白话大意）——这句先讲困难、再讲决定，用“便”连接，你可以学这种“先说原因，再说做法”的顺序。</li>
+</ul>
+<p>综合判断：下一次重点练“把原因和结果用‘因为……所以……’说完整，并给观点加一个理由”，连接词换着用会更清楚。<span class="review">【需教师复核】</span></p></div>
+        <div class="check-row">✓ 三段式 · ✓ 每段 1 条课文例句 · ✓ 引文可溯源 · ✓ 需教师复核 · ✓ 情绪标签</div>
+      </div>
+    </section>
+  </div>
+  <div class="case-foot">
+    表情映射：explaining / talk　·
+    反馈侧重：讲解　·
+    同一份 system_prompt.md 可迁移 Coze / Dify　·
+    自动检查：通过
+  </div>
+</article>
+<article class="case-card" data-index="2"
+         style="--accent:#C05621; --bubble:#FFF4EA;">
+  <div class="case-top">
+    <div>
+      <div class="eyebrow">口语样本 3 · HSK4</div>
+      <h1 class="case-title">复述《愚公移山》</h1>
+    </div>
+    <div class="emotion-pill">
+      <span class="emotion-emoji">✏️</span>
+      <span>情绪：纠错</span>
+    </div>
+  </div>
+  <div class="case-grid">
+    <section class="transcript-panel">
+      <div class="rec-row">
+        <span class="rec"><i></i> REC</span>
+        <span class="panel-label">口语转写</span>
+        <span class="soft-tag">自编 HSK4 · 无真实录音</span>
+      </div>
+      <div class="wave" aria-hidden="true"><i style="height:10px;animation-delay:-0.00s"></i><i style="height:18px;animation-delay:-0.13s"></i><i style="height:29px;animation-delay:-0.26s"></i><i style="height:16px;animation-delay:-0.39s"></i><i style="height:34px;animation-delay:-0.52s"></i><i style="height:23px;animation-delay:-0.65s"></i><i style="height:40px;animation-delay:-0.78s"></i><i style="height:26px;animation-delay:-0.00s"></i><i style="height:14px;animation-delay:-0.13s"></i><i style="height:31px;animation-delay:-0.26s"></i><i style="height:19px;animation-delay:-0.39s"></i><i style="height:37px;animation-delay:-0.52s"></i><i style="height:24px;animation-delay:-0.65s"></i><i style="height:44px;animation-delay:-0.78s"></i><i style="height:28px;animation-delay:-0.00s"></i><i style="height:17px;animation-delay:-0.13s"></i><i style="height:33px;animation-delay:-0.26s"></i><i style="height:21px;animation-delay:-0.39s"></i><i style="height:39px;animation-delay:-0.52s"></i><i style="height:25px;animation-delay:-0.65s"></i><i style="height:15px;animation-delay:-0.78s"></i><i style="height:30px;animation-delay:-0.00s"></i><i style="height:20px;animation-delay:-0.13s"></i><i style="height:36px;animation-delay:-0.26s"></i><i style="height:22px;animation-delay:-0.39s"></i><i style="height:42px;animation-delay:-0.52s"></i><i style="height:27px;animation-delay:-0.65s"></i><i style="height:13px;animation-delay:-0.78s"></i><i style="height:32px;animation-delay:-0.00s"></i><i style="height:18px;animation-delay:-0.13s"></i><i style="height:38px;animation-delay:-0.26s"></i><i style="height:24px;animation-delay:-0.39s"></i><i style="height:16px;animation-delay:-0.52s"></i><i style="height:28px;animation-delay:-0.65s"></i><i style="height:21px;animation-delay:-0.78s"></i><i style="height:35px;animation-delay:-0.00s"></i><i style="height:19px;animation-delay:-0.13s"></i><i style="height:26px;animation-delay:-0.26s"></i><i style="height:14px;animation-delay:-0.39s"></i><i style="height:30px;animation-delay:-0.52s"></i><i style="height:22px;animation-delay:-0.65s"></i><i style="height:34px;animation-delay:-0.78s"></i></div>
+      <div class="transcript-body">嗯，愚公移山。愚公门前山。他每天挖，他儿子挖。有人笑，他不听。愚公说，我死有儿子，儿子有孙子，山不大，可以挖。最后天帝感动，山背走。我觉得要坚持，我也要做。</div>
+      <div class="panel-foot">
+        <span>▶ 模拟 1 分钟练习</span>
+        <span>只评文字 · 不评发音</span>
+      </div>
+    </section>
+    <section class="feedback-panel">
+      <div class="avatar" aria-hidden="true">✏️</div>
+      <div class="bubble">
+        <div class="bubble-meta">
+          <span>口语教练反馈</span>
+          <span class="status">自动检查通过</span>
+        </div>
+        <div class="task-line"><b>任务</b> 请用 1 分钟复述《愚公移山》，并说说你的看法。</div>
+        <div class="feedback-body"><h2>优点</h2>
+<ul>
+<li>故事的主要人物和问题说出来了：“愚公门前山”，听的人能知道愚公面对大山这个困难。</li>
+<li>经过和结果都有交代：“他每天挖”“有人笑，他不听”“最后天帝感动”，顺序基本能跟上。</li>
+<li>最后有自己的看法：“我觉得要坚持”，还说了“我也要做”，观点部分有了。</li>
+<li>课文例句：<span class="quote">「北山有位叫愚公的老人，快九十岁了，面对着大山居住。」</span>（出处：《愚公移山》白话大意）——这句示范了开头怎么把人物交代清楚，你的开头已经有这个意识，可以再补完整。</li>
+</ul>
+<h2>问题</h2>
+<ul>
+<li>句子太碎、缺成分：“愚公门前山”“他每天挖，他儿子挖”。前一句缺“有”，后一句“挖”后面缺宾语“山”，听起来像一句一句断开。</li>
+<li>把字句和被字句不完整：“山不大，可以挖”“山背走”。前者应是“山不会变大”，后者应是“山被背走”，现在听不出“谁把山怎么样”。</li>
+<li>让步句和观点都太短：“我死有儿子”“我觉得要坚持，我也要做”。前者缺“即使……还有……”，后者没有说“因为……”，理由没讲出来。</li>
+<li>课文例句：<span class="quote">「即使我死了，还有儿子在；儿子又生孙子，孙子又生儿子。」</span>（出处：《愚公移山》白话大意）——这句就是“即使……还……”的完整说法，可以对照你的“我死有儿子”。</li>
+</ul>
+<h2>修改建议</h2>
+<ul>
+<li>开头改成：“愚公家门前有两座山。”——加上“有”和量词，句子就完整了。</li>
+<li>“他每天挖，他儿子挖”改成：“他每天挖山，他的儿子也在挖山。”——补上宾语“山”和“的”。</li>
+<li>“山不大，可以挖”改成：“山不会变大，可以挖平。”——“不会变大”才说清楚山不会增高。</li>
+<li>“山背走”改成：“山被天帝命令背走了。”——用“被”字句说清结果。</li>
+<li>“我死有儿子”改成：“即使我死了，还有儿子。”——用“即使……还……”把让步说完整。</li>
+<li>观点改成：“我觉得要坚持，因为只要不放弃，困难就能解决。”——加上“因为”，理由就出来了。</li>
+<li>课文例句：<span class="quote">「天帝被他的诚心感动，命令夸娥氏的两个儿子背走了两座山。」</span>（出处：《愚公移山》白话大意）——这句示范了“被”字句和“命令……背走……”的结果说法，可以照着改你的结尾。</li>
+</ul>
+<p>综合判断：下一次重点练“把句子说完整”，特别是补上宾语和用“即使……还……”“被”字句把意思说清楚。<span class="review">【需教师复核】</span></p></div>
+        <div class="check-row">✓ 三段式 · ✓ 每段 1 条课文例句 · ✓ 引文可溯源 · ✓ 需教师复核 · ✓ 情绪标签</div>
+      </div>
+    </section>
+  </div>
+  <div class="case-foot">
+    表情映射：focused / mark　·
+    反馈侧重：自动判断　·
+    同一份 system_prompt.md 可迁移 Coze / Dify　·
+    自动检查：通过
+  </div>
+</article>
+
+  <footer class="page-foot">
+    运行：python week12_低代码/speaking_coach.py --demo --prefer api　｜
+    模型：deepseek-chat（W6 双引擎）　｜
+    语料：自编 HSK4 转写，不含真实学生录音　｜
+    表情：由 emotion_map.json 按情绪标签驱动，不由模型生成。
+  </footer>
+</div>
+<script>
+  const cards = [...document.querySelectorAll('.case-card')];
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(index) {
+    cards.forEach((card, i) => card.classList.toggle('is-active', i === index));
+    tabs.forEach((tab, i) => tab.classList.toggle('is-active', i === index));
+  }
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    const i = Number(tab.dataset.index);
+    show(i);
+    history.replaceState(null, '', '?case=' + i);
+  }));
+  const query = new URLSearchParams(location.search);
+  const initial = Number(query.get('case') || 0);
+  show(Number.isInteger(initial) && initial >= 0 && initial < cards.length ? initial : 0);
+</script>
+</body>
+</html>

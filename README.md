@@ -18,6 +18,8 @@
 | `第九周提交包/` | W9 | 手写工具调用循环：`get_time` / `calc` / `hsk_level` 三工具 + 3 条调用轨迹 |
 | `week10_MCP/` | W10 | 自定义 MCP 服务端（`hsk_level` / `list_by_level` / `count_by_level`）+ 最小客户端 + `mcp_practice.md` |
 | `week11_智能体/` | W11 | Plan-then-Execute 四步备课 + 注入实验记录 + M1 会话协议定稿 |
+| `week12_低代码/` | W12 | 阶段项目二：HSK4 口语教练（口语转写三段式反馈 + 课文例句 + 需教师复核 + 情绪标签）+ 300 字选型反思 + 平台复现卡 |
+| `week13_小游戏/` | W13 预习 | 成语接龙课程骨架 + 一局试玩与 54 行源码判定分析 |
 | `data/` | — | 学科语料：生词表、课文《愚公移山》、等级标准节选 |
 | `weekpath.py` | — | 跨周模块导入 / 数据路径 / `.env` 加载的统一入口 |
 | `setup_check.py` | — | 提交前自检：检查目录结构、依赖、密钥是否误入版本库 |
@@ -58,6 +60,10 @@ python week10_MCP/demo_week10_mcp_client.py
 
 # W11：Plan-then-Execute 四步备课（云端）
 python week11_智能体/planner_agent.py --cloud
+
+# W12：阶段项目二（口语教练；需要 .env 里的密钥）
+python week12_低代码/speaking_coach.py --demo --prefer api
+python week12_低代码/speaking_coach.py --transcript "嗯，我想讲一讲愚公移山的故事。" --prefer api
 ```
 
 ## 依赖
@@ -69,6 +75,9 @@ python week11_智能体/planner_agent.py --cloud
 - W7：`pip install langchain langchain-community langchain-chroma langchain-ollama chromadb`
   以及 `ollama pull nomic-embed-text`（274 MB）
 - W9：`pip install openai python-dotenv`（W4 已装则无需重复）
+- W10：`python -m pip install "mcp[cli]"`
+- W11：同 W8（`openai` + `python-dotenv`）
+- W12：同 W11（复用 W6 双引擎）；`pip install -r week12_低代码/requirements.txt`
 
 ## 约定
 
