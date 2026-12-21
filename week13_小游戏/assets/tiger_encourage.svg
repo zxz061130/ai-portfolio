@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" role="img" aria-labelledby="title desc">
+  <title id="title">布虎虎娃 · 鼓励</title>
+  <desc id="desc">一只金黄色的民俗布老虎，笑眼、张嘴、双爪鼓掌，周围有星星和红金装饰。</desc>
+  <defs>
+    <radialGradient id="bg" cx="43%" cy="40%" r="72%">
+      <stop offset="0" stop-color="#FFF8EA"/>
+      <stop offset="1" stop-color="#F5DFB8"/>
+    </radialGradient>
+    <linearGradient id="tigerFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6BD4A"/>
+      <stop offset="1" stop-color="#E9952C"/>
+    </linearGradient>
+  </defs>
+  <circle cx="310" cy="330" r="300" fill="url(#bg)"/>
+  <circle cx="310" cy="330" r="286" fill="none" stroke="#C9362D" stroke-width="5" stroke-dasharray="3 11" opacity=".55"/>
+  <circle cx="586" cy="130" r="76" fill="#D74738" opacity=".92"/>
+  <circle cx="586" cy="130" r="58" fill="none" stroke="#F8D98C" stroke-width="5" stroke-dasharray="6 8"/>
+  <path d="M94 484 C126 456 164 454 196 480" fill="none" stroke="#D74738" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+  <path d="M96 514 C130 486 169 484 204 510" fill="none" stroke="#E2A43E" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+
+  <ellipse cx="192" cy="166" rx="82" ry="70" fill="#E9952C" stroke="#2A1B14" stroke-width="9"/>
+  <ellipse cx="430" cy="166" rx="82" ry="70" fill="#E9952C" stroke="#2A1B14" stroke-width="9"/>
+  <ellipse cx="192" cy="170" rx="45" ry="35" fill="#D74738"/>
+  <ellipse cx="430" cy="170" rx="45" ry="35" fill="#D74738"/>
+
+  <path d="M157 606 Q170 505 253 490 L391 490 Q474 505 485 606 Z" fill="#B9342C" stroke="#2A1B14" stroke-width="9"/>
+  <path d="M211 543 Q310 601 409 543" fill="none" stroke="#F6D37D" stroke-width="8" stroke-linecap="round"/>
+  <path d="M235 585 L250 552 L265 585 Z" fill="#F2B43F"/>
+  <path d="M345 585 L360 552 L375 585 Z" fill="#F2B43F"/>
+
+  <ellipse cx="310" cy="322" rx="204" ry="190" fill="url(#tigerFace)" stroke="#2A1B14" stroke-width="10"/>
+  <path d="M238 151 Q260 131 282 151 L276 172 L244 172 Z" fill="#2A1B14"/>
+  <path d="M338 151 Q360 131 382 151 L376 172 L344 172 Z" fill="#2A1B14"/>
+  <path d="M282 185 Q310 167 338 185" fill="none" stroke="#2A1B14" stroke-width="9" stroke-linecap="round"/>
+  <path d="M318 245 L318 292" stroke="#2A1B14" stroke-width="10" stroke-linecap="round"/>
+  <path d="M285 262 L351 262 M291 282 L345 282" stroke="#2A1B14" stroke-width="9" stroke-linecap="round"/>
+  <path d="M334 257 L336 290" stroke="#2A1B14" stroke-width="9" stroke-linecap="round"/>
+
+  <ellipse cx="232" cy="356" rx="47" ry="56" fill="#FFF7E7"/>
+  <ellipse cx="388" cy="356" rx="47" ry="56" fill="#FFF7E7"/>
+  <path d="M198 356 Q232 310 266 356" fill="none" stroke="#2A1B14" stroke-width="12" stroke-linecap="round"/>
+  <path d="M354 356 Q388 310 422 356" fill="none" stroke="#2A1B14" stroke-width="12" stroke-linecap="round"/>
+
+  <ellipse cx="217" cy="438" rx="35" ry="20" fill="#F07D45" opacity=".82"/>
+  <ellipse cx="403" cy="438" rx="35" ry="20" fill="#F07D45" opacity=".82"/>
+  <path d="M276 422 Q310 447 344 422" fill="none" stroke="#2A1B14" stroke-width="9" stroke-linecap="round"/>
+  <path d="M310 428 C310 473 278 493 250 480" fill="none" stroke="#8C2A22" stroke-width="8" stroke-linecap="round"/>
+  <path d="M310 428 C310 473 342 493 370 480" fill="none" stroke="#8C2A22" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="310" cy="392" rx="22" ry="17" fill="#C9362D"/>
+  <path d="M286 460 L300 460 M320 460 L334 460" stroke="#2A1B14" stroke-width="5" stroke-linecap="round"/>
+  <path d="M218 402 L184 391 M218 418 L184 430 M402 402 L436 391 M402 418 L436 430" stroke="#2A1B14" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+
+  <path d="M128 492 Q158 462 186 492 L202 539 Q166 566 124 544 Z" fill="#E9952C" stroke="#2A1B14" stroke-width="9"/>
+  <path d="M198 492 Q228 462 256 492 L243 540 Q206 563 166 544 Z" fill="#F3B53F" stroke="#2A1B14" stroke-width="9"/>
+  <path d="M126 620 Q112 550 146 532 Q180 550 168 620 Z" fill="#D74738" stroke="#2A1B14" stroke-width="8"/>
+  <path d="M452 620 Q470 550 436 528 Q402 550 412 620 Z" fill="#D74738" stroke="#2A1B14" stroke-width="8"/>
+  <path d="M147 539 L119 515 M227 541 L261 514" stroke="#F6D37D" stroke-width="6" stroke-linecap="round"/>
+
+  <path d="M128 156 L140 186 L170 194 L140 206 L132 236 L118 206 L88 198 L118 186 Z" fill="#F5C05A"/>
+  <path d="M566 346 L578 376 L608 384 L578 396 L570 426 L556 396 L526 388 L556 376 Z" fill="#F5C05A"/>
+  <path d="M76 292 L86 316 L110 322 L86 330 L80 354 L68 330 L44 324 L68 316 Z" fill="#F5C05A"/>
+
+  <circle cx="602" cy="512" r="68" fill="#B9342C" stroke="#F6D37D" stroke-width="5"/>
+  <text x="602" y="542" text-anchor="middle" font-size="76" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">👏</text>
+</svg>

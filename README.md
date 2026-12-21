@@ -19,7 +19,7 @@
 | `week10_MCP/` | W10 | 自定义 MCP 服务端（`hsk_level` / `list_by_level` / `count_by_level`）+ 最小客户端 + `mcp_practice.md` |
 | `week11_智能体/` | W11 | Plan-then-Execute 四步备课 + 注入实验记录 + M1 会话协议定稿 |
 | `week12_低代码/` | W12 | 阶段项目二：HSK4 口语教练（口语转写三段式反馈 + 课文例句 + 需教师复核 + 情绪标签）+ 300 字选型反思 + 平台复现卡 |
-| `week13_小游戏/` | W13 预习 | 成语接龙课程骨架 + 一局试玩与 54 行源码判定分析 |
+| `week13_小游戏/` | W13 | 成语接龙·布虎闯关：48 条词库、6 步通关、3 次机会、L1 布虎形象、L0 降级、3 轮迭代与 M2 定稿 |
 | `data/` | — | 学科语料：生词表、课文《愚公移山》、等级标准节选 |
 | `weekpath.py` | — | 跨周模块导入 / 数据路径 / `.env` 加载的统一入口 |
 | `setup_check.py` | — | 提交前自检：检查目录结构、依赖、密钥是否误入版本库 |
@@ -64,6 +64,11 @@ python week11_智能体/planner_agent.py --cloud
 # W12：阶段项目二（口语教练；需要 .env 里的密钥）
 python week12_低代码/speaking_coach.py --demo --prefer api
 python week12_低代码/speaking_coach.py --transcript "嗯，我想讲一讲愚公移山的故事。" --prefer api
+
+# W13：直接用浏览器打开（无需服务器、无需密钥）
+# week13_小游戏/subject_game.html
+# 自动验收（Node 22+ 与本机 Edge/Chrome）：
+node week13_小游戏/tests/capture_w13.mjs
 ```
 
 ## 依赖
@@ -78,6 +83,7 @@ python week12_低代码/speaking_coach.py --transcript "嗯，我想讲一讲愚
 - W10：`python -m pip install "mcp[cli]"`
 - W11：同 W8（`openai` + `python-dotenv`）
 - W12：同 W11（复用 W6 双引擎）；`pip install -r week12_低代码/requirements.txt`
+- W13：无第三方运行依赖；直接用浏览器打开 `week13_小游戏/subject_game.html`；`tests/capture_w13.mjs` 需要 Node 22+ 与本机 Edge/Chrome
 
 ## 约定
 

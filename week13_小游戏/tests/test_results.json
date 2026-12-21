@@ -1,0 +1,318 @@
+{
+  "generatedAt": "2026-12-21T12:10:01.993Z",
+  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "page": "week13_小游戏/subject_game.html",
+  "variant": "布虎闯关（起点：生龙活虎；6 步；3 次机会）",
+  "passed": 24,
+  "total": 24,
+  "results": [
+    {
+      "name": "初始状态",
+      "pass": true,
+      "details": {
+        "last": "虎",
+        "score": 0,
+        "steps": 0,
+        "chances": 3,
+        "hints": 0,
+        "errors": 0,
+        "status": "playing",
+        "used": [
+          "生龙活虎"
+        ],
+        "l0": false,
+        "goal": 6
+      }
+    },
+    {
+      "name": "初始布虎",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "初始成语卡",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "机会标记初始 3 个",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "空输入拦截并扣机会",
+      "pass": true,
+      "details": {
+        "last": "虎",
+        "score": 0,
+        "steps": 0,
+        "chances": 2,
+        "hints": 0,
+        "errors": 1,
+        "status": "playing",
+        "used": [
+          "生龙活虎"
+        ],
+        "l0": false,
+        "goal": 6
+      }
+    },
+    {
+      "name": "短词拦截并扣机会",
+      "pass": true,
+      "details": {
+        "last": "虎",
+        "score": 0,
+        "steps": 0,
+        "chances": 2,
+        "hints": 0,
+        "errors": 1,
+        "status": "playing",
+        "used": [
+          "生龙活虎"
+        ],
+        "l0": false,
+        "goal": 6
+      }
+    },
+    {
+      "name": "重复拦截并扣机会",
+      "pass": true,
+      "details": {
+        "last": "虎",
+        "score": 0,
+        "steps": 0,
+        "chances": 2,
+        "hints": 0,
+        "errors": 1,
+        "status": "playing",
+        "used": [
+          "生龙活虎"
+        ],
+        "l0": false,
+        "goal": 6
+      }
+    },
+    {
+      "name": "首字不接并扣机会",
+      "pass": true,
+      "details": {
+        "last": "虎",
+        "score": 0,
+        "steps": 0,
+        "chances": 2,
+        "hints": 0,
+        "errors": 1,
+        "status": "playing",
+        "used": [
+          "生龙活虎"
+        ],
+        "l0": false,
+        "goal": 6
+      }
+    },
+    {
+      "name": "词库查成语并扣机会",
+      "pass": true,
+      "details": {
+        "last": "虎",
+        "score": 0,
+        "steps": 0,
+        "chances": 2,
+        "hints": 0,
+        "errors": 1,
+        "status": "playing",
+        "used": [
+          "生龙活虎"
+        ],
+        "l0": false,
+        "goal": 6
+      }
+    },
+    {
+      "name": "正确接龙 + 鼓励",
+      "pass": true,
+      "details": {
+        "last": "尾",
+        "score": 10,
+        "steps": 1,
+        "chances": 3,
+        "hints": 0,
+        "errors": 0,
+        "status": "playing",
+        "used": [
+          "生龙活虎",
+          "虎头蛇尾"
+        ],
+        "l0": false,
+        "goal": 6
+      }
+    },
+    {
+      "name": "L1 鼓励帧切换",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "成语卡更新",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "L1 纠错帧切换",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "提示 + 讲解",
+      "pass": true,
+      "details": {
+        "last": "虎",
+        "score": 0,
+        "steps": 0,
+        "chances": 3,
+        "hints": 1,
+        "errors": 0,
+        "status": "playing",
+        "used": [
+          "生龙活虎"
+        ],
+        "l0": false,
+        "goal": 6
+      }
+    },
+    {
+      "name": "L1 讲解帧切换",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "L0 模拟降级",
+      "pass": true,
+      "details": {
+        "l0": true,
+        "mode": "L0",
+        "imgHidden": true,
+        "note": "图片没有按时加载，已切换为纯文字气泡（L0）。（验收测试）"
+      }
+    },
+    {
+      "name": "L0 -> L1 重试",
+      "pass": true,
+      "details": {
+        "last": "虎",
+        "score": 0,
+        "steps": 0,
+        "chances": 3,
+        "hints": 0,
+        "errors": 0,
+        "status": "playing",
+        "used": [
+          "生龙活虎"
+        ],
+        "l0": false,
+        "goal": 6
+      }
+    },
+    {
+      "name": "三次机会用完",
+      "pass": true,
+      "details": {
+        "last": "虎",
+        "score": 0,
+        "steps": 0,
+        "chances": 0,
+        "hints": 0,
+        "errors": 3,
+        "status": "lost",
+        "used": [
+          "生龙活虎"
+        ],
+        "l0": false,
+        "goal": 6
+      }
+    },
+    {
+      "name": "机会标记耗尽",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "失败后重开恢复",
+      "pass": true,
+      "details": {
+        "last": "虎",
+        "score": 0,
+        "steps": 0,
+        "chances": 3,
+        "hints": 0,
+        "errors": 0,
+        "status": "playing",
+        "used": [
+          "生龙活虎"
+        ],
+        "l0": false,
+        "goal": 6
+      }
+    },
+    {
+      "name": "六步通关",
+      "pass": true,
+      "details": {
+        "last": "尽",
+        "score": 60,
+        "steps": 6,
+        "chances": 3,
+        "hints": 0,
+        "errors": 0,
+        "status": "won",
+        "used": [
+          "生龙活虎",
+          "虎头蛇尾",
+          "尾大不掉",
+          "掉以轻心",
+          "心花怒放",
+          "放虎归山",
+          "山穷水尽"
+        ],
+        "l0": false,
+        "goal": 6
+      }
+    },
+    {
+      "name": "通关后禁用输入",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "通关提示切换",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "目标词库 48 条",
+      "pass": true,
+      "details": null
+    }
+  ],
+  "finalStateAfterTest": {
+    "last": "尽",
+    "score": 60,
+    "steps": 6,
+    "chances": 3,
+    "hints": 0,
+    "errors": 0,
+    "status": "won",
+    "used": [
+      "生龙活虎",
+      "虎头蛇尾",
+      "尾大不掉",
+      "掉以轻心",
+      "心花怒放",
+      "放虎归山",
+      "山穷水尽"
+    ],
+    "l0": false,
+    "goal": 6
+  }
+}

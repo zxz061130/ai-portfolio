@@ -1,0 +1,50 @@
+{
+  "version": "W13-L1-tiger",
+  "source": "week12_低代码/emotion_map.json",
+  "labels": {
+    "鼓励": {
+      "id": "encourage",
+      "emoji": "👏",
+      "expression": "smile",
+      "expression_zh": "微笑、点头",
+      "gesture": "applause",
+      "accent": "#2F855A",
+      "bubble_bg": "#EAF8EF",
+      "frame": "assets/tiger_encourage.svg",
+      "trigger": "接对、六步通关"
+    },
+    "讲解": {
+      "id": "explain",
+      "emoji": "💬",
+      "expression": "explaining",
+      "expression_zh": "耐心示范",
+      "gesture": "talk",
+      "accent": "#2B6CB0",
+      "bubble_bg": "#EAF2FB",
+      "frame": "assets/tiger_explain.svg",
+      "trigger": "点“虎娃，讲一讲”、初始引导"
+    },
+    "纠错": {
+      "id": "correct",
+      "emoji": "✏️",
+      "expression": "focused",
+      "expression_zh": "认真提醒",
+      "gesture": "mark",
+      "accent": "#C05621",
+      "bubble_bg": "#FFF4EA",
+      "frame": "assets/tiger_correct.svg",
+      "trigger": "空/短/重复/非词库/首字不接/机会用完"
+    }
+  },
+  "fallback": {
+    "label": "讲解",
+    "mode": "L0",
+    "image_timeout_ms": 1200,
+    "text": "图片没有按时加载，已切换为纯文字气泡（L0）。"
+  },
+  "m2_contract": {
+    "input": ["emotion", "text_bubble"],
+    "output": ["mode", "label", "emoji", "expression", "gesture", "accent", "frame", "text_bubble"],
+    "note": "模型只出情绪标签和文字；布虎帧/表情由程序查表驱动。"
+  }
+}

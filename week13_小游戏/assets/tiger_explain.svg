@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" role="img" aria-labelledby="title desc">
+  <title id="title">布虎虎娃 · 讲解</title>
+  <desc id="desc">一只民俗布老虎，睁大眼睛说话，右侧有一个写着省略号的对话气泡。</desc>
+  <defs>
+    <radialGradient id="bg" cx="43%" cy="40%" r="72%">
+      <stop offset="0" stop-color="#F5F8FF"/>
+      <stop offset="1" stop-color="#DDE7F5"/>
+    </radialGradient>
+    <linearGradient id="tigerFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6BD4A"/>
+      <stop offset="1" stop-color="#E9952C"/>
+    </linearGradient>
+  </defs>
+  <circle cx="310" cy="330" r="300" fill="url(#bg)"/>
+  <circle cx="310" cy="330" r="286" fill="none" stroke="#2B6CB0" stroke-width="5" stroke-dasharray="3 11" opacity=".38"/>
+  <circle cx="572" cy="126" r="74" fill="#2B6CB0" opacity=".92"/>
+  <circle cx="572" cy="126" r="56" fill="none" stroke="#F8D98C" stroke-width="5" stroke-dasharray="6 8"/>
+
+  <ellipse cx="192" cy="166" rx="82" ry="70" fill="#E9952C" stroke="#2A1B14" stroke-width="9"/>
+  <ellipse cx="430" cy="166" rx="82" ry="70" fill="#E9952C" stroke="#2A1B14" stroke-width="9"/>
+  <ellipse cx="192" cy="170" rx="45" ry="35" fill="#D74738"/>
+  <ellipse cx="430" cy="170" rx="45" ry="35" fill="#D74738"/>
+
+  <path d="M157 606 Q170 505 253 490 L391 490 Q474 505 485 606 Z" fill="#2F6B57" stroke="#2A1B14" stroke-width="9"/>
+  <path d="M211 543 Q310 601 409 543" fill="none" stroke="#F6D37D" stroke-width="8" stroke-linecap="round"/>
+  <path d="M233 584 L250 548 L267 584 Z" fill="#F2B43F"/>
+  <path d="M347 584 L364 548 L381 584 Z" fill="#F2B43F"/>
+
+  <ellipse cx="310" cy="322" rx="204" ry="190" fill="url(#tigerFace)" stroke="#2A1B14" stroke-width="10"/>
+  <path d="M238 151 Q260 131 282 151 L276 172 L244 172 Z" fill="#2A1B14"/>
+  <path d="M338 151 Q360 131 382 151 L376 172 L344 172 Z" fill="#2A1B14"/>
+  <path d="M282 185 Q310 167 338 185" fill="none" stroke="#2A1B14" stroke-width="9" stroke-linecap="round"/>
+  <path d="M318 245 L318 292" stroke="#2A1B14" stroke-width="10" stroke-linecap="round"/>
+  <path d="M285 262 L351 262 M291 282 L345 282" stroke="#2A1B14" stroke-width="9" stroke-linecap="round"/>
+
+  <circle cx="232" cy="356" r="46" fill="#FFF7E7"/>
+  <circle cx="388" cy="356" r="46" fill="#FFF7E7"/>
+  <circle cx="242" cy="362" r="19" fill="#2A1B14"/>
+  <circle cx="398" cy="362" r="19" fill="#2A1B14"/>
+  <circle cx="248" cy="356" r="6" fill="#FFFDF7"/>
+  <circle cx="404" cy="356" r="6" fill="#FFFDF7"/>
+  <path d="M198 316 Q232 300 264 314" fill="none" stroke="#2A1B14" stroke-width="9" stroke-linecap="round"/>
+  <path d="M354 318 Q388 304 422 318" fill="none" stroke="#2A1B14" stroke-width="9" stroke-linecap="round"/>
+
+  <ellipse cx="217" cy="438" rx="35" ry="19" fill="#F07D45" opacity=".65"/>
+  <ellipse cx="403" cy="438" rx="35" ry="19" fill="#F07D45" opacity=".65"/>
+  <ellipse cx="310" cy="392" rx="22" ry="17" fill="#C9362D"/>
+  <ellipse cx="310" cy="430" rx="22" ry="25" fill="#7F2822"/>
+  <path d="M288 430 Q310 442 332 430" fill="none" stroke="#F6B76C" stroke-width="5" stroke-linecap="round"/>
+
+  <path d="M128 492 Q158 462 186 492 L202 539 Q166 566 124 544 Z" fill="#E9952C" stroke="#2A1B14" stroke-width="9"/>
+  <path d="M452 620 Q470 550 436 528 Q402 550 412 620 Z" fill="#2F6B57" stroke="#2A1B14" stroke-width="8"/>
+  <path d="M147 539 L119 515" stroke="#F6D37D" stroke-width="6" stroke-linecap="round"/>
+
+  <g>
+    <ellipse cx="556" cy="344" rx="148" ry="94" fill="#FFFDF8" stroke="#2B6CB0" stroke-width="6"/>
+    <path d="M444 420 L410 474 L488 438 Z" fill="#FFFDF8" stroke="#2B6CB0" stroke-width="5"/>
+    <circle cx="500" cy="344" r="13" fill="#2B6CB0"/>
+    <circle cx="556" cy="344" r="13" fill="#2B6CB0"/>
+    <circle cx="612" cy="344" r="13" fill="#2B6CB0"/>
+  </g>
+
+  <circle cx="604" cy="530" r="68" fill="#2B6CB0" stroke="#F6D37D" stroke-width="5"/>
+  <text x="604" y="560" text-anchor="middle" font-size="76" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">💬</text>
+</svg>
