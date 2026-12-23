@@ -1,0 +1,22 @@
+﻿PASS  data/pic1.jpg 存在
+PASS  pic1.jpg 是 JPEG
+PASS  pic1.jpg 体积正常  88027 B
+PASS  data/student_speech.mp3 存在
+PASS  student_speech.mp3 体积正常  169920 B
+PASS  虎娃 TTS 样音存在  85824 B
+PASS  朗读音频 20–30 秒  28.32s
+PASS  W14 必需文件齐全
+PASS  图像原始事实含中秋
+PASS  教师核对稿含奶奶
+PASS  最终题面含题目与评分要点
+PASS  题目观察提示不直接给答案
+PASS  口语点评含流利度与教师复核
+PASS  M3 文档含取消令牌
+PASS  M3 代码含隔离区
+PASS  预习单含两个自问自答
+PASS  Capstone 含布虎课堂台
+PASS  TTS 预览含播放按钮
+PASS  语音参考稿含小安
+PASS  最近一次运行含图像事实、题面、语音与点评  ['image_to_scene', 'scene_to_exercise', 'speech_to_text', 'voice_feedback']
+
+W14 zxz 自检：20/20 通过

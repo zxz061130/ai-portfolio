@@ -1,0 +1,9 @@
+openai>=1.0
+python-dotenv
+requests
+
+# 图像/语音本地链路需要
+av>=11
+
+# 仅重新生成“虎娃”TTS 样音时需要
+edge-tts>=7

@@ -1,0 +1,18 @@
+{
+  "vision": {
+    "task": "image_to_scene",
+    "backend": "local",
+    "model": "qwen2.5vl:3b",
+    "image": "data/pic1.jpg",
+    "prompt": "你是一名国际中文教师。请只根据这张图片，用简洁的中文列出事实，不要写成作文，也不要编造图片里没有的东西。请按以下项目回答：时间或节日猜测；地点；人物（几位、老人还是小孩）；他们分别在做什么；桌上的食物和物品；院子里的环境细节；你判断的依据。",
+    "seconds": 0.77
+  },
+  "exercise": {
+    "task": "scene_to_exercise",
+    "backend": "api",
+    "prefer": "api",
+    "seconds": 3.11,
+    "scene_source": "teacher_reviewed"
+  },
+  "scene_source": "teacher_reviewed"
+}

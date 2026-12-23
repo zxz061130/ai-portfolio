@@ -20,6 +20,7 @@
 | `week11_智能体/` | W11 | Plan-then-Execute 四步备课 + 注入实验记录 + M1 会话协议定稿 |
 | `week12_低代码/` | W12 | 阶段项目二：HSK4 口语教练（口语转写三段式反馈 + 课文例句 + 需教师复核 + 情绪标签）+ 300 字选型反思 + 平台复现卡 |
 | `week13_小游戏/` | W13 | 成语接龙·布虎闯关：48 条词库、6 步通关、3 次机会、L1 布虎形象、L0 降级、3 轮迭代与 M2 定稿 |
+| `week14_多模态/` | W14 | 多模态与语音：中秋看图写话 + 秋游语音转写；视觉事实/题面两段式、虎娃 TTS、M3 取消令牌、Capstone 布虎课堂台 |
 | `data/` | — | 学科语料：生词表、课文《愚公移山》、等级标准节选 |
 | `weekpath.py` | — | 跨周模块导入 / 数据路径 / `.env` 加载的统一入口 |
 | `setup_check.py` | — | 提交前自检：检查目录结构、依赖、密钥是否误入版本库 |
@@ -69,6 +70,12 @@ python week12_低代码/speaking_coach.py --transcript "嗯，我想讲一讲愚
 # week13_小游戏/subject_game.html
 # 自动验收（Node 22+ 与本机 Edge/Chrome）：
 node week13_小游戏/tests/capture_w13.mjs
+
+# W14：多模态（图像事实/题面 + 语音转写/点评；默认本地）
+# 素材：data/pic1.jpg、data/student_speech.mp3；文本 key 放在根 .env
+python week14_多模态/multimodal.py
+python -m unittest week14_多模态.tests.test_m3_cancel -v
+python week14_多模态/tests/verify_w14.py
 ```
 
 ## 依赖
@@ -84,6 +91,7 @@ node week13_小游戏/tests/capture_w13.mjs
 - W11：同 W8（`openai` + `python-dotenv`）
 - W12：同 W11（复用 W6 双引擎）；`pip install -r week12_低代码/requirements.txt`
 - W13：无第三方运行依赖；直接用浏览器打开 `week13_小游戏/subject_game.html`；`tests/capture_w13.mjs` 需要 Node 22+ 与本机 Edge/Chrome
+- W14：复用 W4/W6 的 `openai` + `python-dotenv`；本地图像要 `ollama pull qwen2.5vl:3b`，本地语音要 Windows 中文语音识别器；`pip install -r week14_多模态/requirements.txt`。云路径可选，需自有 `QWEN_API_KEY` / `OPENAI_API_KEY`
 
 ## 约定
 

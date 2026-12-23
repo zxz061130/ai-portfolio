@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>虎娃朗读 · W14 M3 L0 预览</title>
+  <style>
+    :root {
+      --red: #8f2720;
+      --deep: #2a1110;
+      --gold: #d6a14e;
+      --paper: #fff7e8;
+      --muted: #8a7464;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(214,161,78,.22), transparent 28rem),
+        linear-gradient(135deg, #ecd2ac, #f8ecd8 58%, #e3bd91);
+      color: var(--deep);
+      font-family: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", sans-serif;
+    }
+    .card {
+      width: min(980px, 92vw);
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 34px;
+      align-items: center;
+      padding: 32px;
+      border-radius: 28px;
+      background: rgba(255,247,232,.92);
+      box-shadow: 0 26px 70px rgba(77,38,16,.28);
+      border: 1px solid rgba(143,39,32,.18);
+    }
+    .tiger {
+      border-radius: 22px;
+      background: linear-gradient(160deg, #4c1716, #7f241e);
+      padding: 18px;
+      box-shadow: inset 0 0 0 3px rgba(214,161,78,.3);
+    }
+    .tiger img { display: block; width: 100%; height: auto; }
+    .eyebrow {
+      color: var(--red);
+      font-weight: 800;
+      letter-spacing: .12em;
+      font-size: .83rem;
+    }
+    h1 { margin: 8px 0 10px; font-family: "STKaiti", "KaiTi", serif; font-size: 2.1rem; }
+    .badge {
+      display: inline-block;
+      background: var(--red);
+      color: #ffe8b6;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: .83rem;
+      font-weight: 700;
+    }
+    .note {
+      margin: 16px 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: .93rem;
+    }
+    .player {
+      background: #fff;
+      border: 1px solid #ead9bf;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    audio { flex: 1; min-width: 230px; }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      background: var(--red);
+      color: #fff8e8;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.ghost { background: #e8d5b7; color: #56372b; }
+    button:hover { filter: brightness(1.05); }
+    .speech {
+      margin: 18px 0 0;
+      padding: 16px 18px;
+      border-left: 4px solid var(--gold);
+      background: rgba(255,255,255,.7);
+      border-radius: 0 14px 14px 0;
+      line-height: 1.8;
+    }
+    .foot { margin-top: 14px; font-size: .8rem; color: var(--muted); }
+    @media (max-width: 760px) {
+      .card { grid-template-columns: 1fr; }
+      .tiger { max-width: 330px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="tiger">
+      <img src="../week13_小游戏/assets/tiger_explain.svg" alt="布虎·虎娃（讲解帧）">
+    </div>
+    <section>
+      <div class="eyebrow">W14 · M3 · L0</div>
+      <h1>虎娃朗读</h1>
+      <span class="badge">预生成 TTS · 播放／停止</span>
+      <p class="note">
+        这是一段<b>预生成</b>的虎娃朗读样音（标准 TTS，不是真人，也不是声音克隆）。
+        它只演示 M3 的 L0“能说”：文本 → 语音 → 播放。实时麦克风打断（L2）没有在这一页做，见
+        <a href="M3_语音取消令牌.md">M3 边界说明</a>。
+      </p>
+      <div class="player">
+        <audio id="voice" src="records/tiger_tts_reply.mp3" preload="auto"></audio>
+        <button type="button" onclick="document.getElementById('voice').play()">播放</button>
+        <button type="button" class="ghost" onclick="var a=document.getElementById('voice');a.pause();a.currentTime=0;">停止</button>
+      </div>
+      <p class="speech">
+        “小安，你好！我是虎娃。你这次说得很有顺序。下次注意把‘虽然爬山有一点累，但是我很开心’说完整。我们先一起读一遍，好吗？”
+      </p>
+      <p class="foot">
+        TTS：edge-tts · zh-CN-YunxiaNeural；音频：records/tiger_tts_reply.mp3；形象：W13 布虎知识卡。
+      </p>
+    </section>
+  </main>
+</body>
+</html>

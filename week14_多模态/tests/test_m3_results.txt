@@ -1,0 +1,10 @@
+test_barge_in_while_speaking_cancels_and_quarantines_late_tts (week14_多模态.tests.test_m3_cancel.CancelTokenTest.test_barge_in_while_speaking_cancels_and_quarantines_late_tts) ... ok
+test_barge_in_while_thinking_stops_llm_result (week14_多模态.tests.test_m3_cancel.CancelTokenTest.test_barge_in_while_thinking_stops_llm_result) ... ok
+test_cancel_token_calls_callbacks_and_raises_on_check (week14_多模态.tests.test_m3_cancel.CancelTokenTest.test_cancel_token_calls_callbacks_and_raises_on_check) ... ok
+test_new_turn_uses_new_token_and_old_result_goes_to_quarantine (week14_多模态.tests.test_m3_cancel.CancelTokenTest.test_new_turn_uses_new_token_and_old_result_goes_to_quarantine) ... ok
+test_normal_turn_finishes_to_idle (week14_多模态.tests.test_m3_cancel.CancelTokenTest.test_normal_turn_finishes_to_idle) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
